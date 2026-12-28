@@ -1,0 +1,423 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: #eeeef4;
+  background: #101014;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% 5%, #29203c 0%, transparent 42%),
+    #101014;
+}
+
+.navbar {
+  height: 76px;
+  padding: 0 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #292832;
+}
+
+.brand {
+  color: white;
+  text-decoration: none;
+  font-family: 'Manrope', sans-serif;
+  font-weight: 800;
+  font-size: 23px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand > span:last-child {
+  color: #aa79f7;
+}
+
+.brand-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #9560e9;
+}
+
+.nav-label, .step, footer {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #888492;
+}
+
+.github-link {
+  color: #d4c7e8;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.main {
+  max-width: 850px;
+  width: 90%;
+  margin: auto;
+}
+
+.hero {
+  text-align: center;
+  padding: 75px 0 55px;
+}
+
+.eyebrow {
+  color: #bb91ff;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+.hero h1 {
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(38px, 7vw, 66px);
+  line-height: 1.12;
+  letter-spacing: -3px;
+  margin: 22px 0;
+}
+
+.hero h1 span {
+  color: #ad83f3;
+}
+
+.hero p {
+  color: #a5a1af;
+  max-width: 530px;
+  margin: auto;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.workspace {
+  background: #19191f;
+  border: 1px solid #33313b;
+  border-radius: 20px;
+  padding: 32px;
+  box-shadow: 0 20px 80px #00000035;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.section-heading h2 {
+  font-family: 'Manrope', sans-serif;
+  font-size: 20px;
+  margin: 7px 0 0;
+}
+
+.format-label {
+  font-size: 10px;
+  color: #918c9b;
+}
+
+.upload-area {
+  min-height: 230px;
+  border: 1px dashed #6c557f;
+  border-radius: 14px;
+  background: #211d29;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+
+.upload-area:hover {
+  border-color: #bd91ff;
+}
+
+.upload-content {
+  text-align: center;
+  padding: 25px;
+}
+
+.upload-icon {
+  font-size: 35px;
+  color: #bd91ff;
+}
+
+.upload-content h3 {
+  font-size: 16px;
+}
+
+.upload-content p, .upload-content span {
+  color: #a39eac;
+  font-size: 12px;
+}
+
+.preview-container {
+  width: 100%;
+  height: 300px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  background: #101014;
+}
+
+.preview-container img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.change-image {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 8px 12px;
+  background: #292333;
+  border: 1px solid #74549a;
+  border-radius: 8px;
+  font-size: 11px;
+}
+
+.error {
+  color: #ff8d9b;
+  font-size: 13px;
+}
+
+.settings-heading {
+  margin-top: 36px;
+}
+
+.option-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.option {
+  background: #211f27;
+  color: #e9e5ef;
+  border: 1px solid #37333e;
+  border-radius: 12px;
+  min-height: 125px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.option.selected, .mode-card.selected {
+  border-color: #a678ed;
+  background: #292035;
+}
+
+.orientation-icon {
+  display: block;
+  border: 2px solid #ae8bde;
+  border-radius: 3px;
+}
+
+.portrait-icon {
+  width: 19px;
+  height: 29px;
+}
+
+.landscape-icon {
+  width: 31px;
+  height: 19px;
+}
+
+.option small {
+  color: #96909f;
+  font-size: 11px;
+}
+
+.mode-heading {
+  margin-top: 35px;
+}
+
+.mode-list {
+  display: grid;
+  gap: 12px;
+}
+
+.mode-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  text-align: left;
+  padding: 17px;
+  border: 1px solid #37333e;
+  background: #211f27;
+  border-radius: 12px;
+  color: #eeeef4;
+}
+
+.mode-number {
+  color: #b58be9;
+  font-size: 12px;
+}
+
+.mode-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.mode-info strong {
+  font-size: 13px;
+}
+
+.mode-info small {
+  color: #a29ba9;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.mode-check {
+  color: #c59cff;
+  font-size: 19px;
+}
+
+.analyze-button {
+  width: 100%;
+  margin-top: 27px;
+  padding: 16px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(110deg, #8650ce, #a36ce8);
+  color: white;
+  font-weight: 700;
+  transition: opacity 0.2s;
+}
+
+.analyze-button:hover:not(:disabled) {
+  opacity: 0.85;
+}
+
+.analyze-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.analysis-result {
+  margin-top: 22px;
+  padding: 20px;
+  border: 1px solid #54416b;
+  border-radius: 12px;
+  background: #211d29;
+  font-size: 13px;
+}
+
+.analysis-result h3 {
+  margin-bottom: 12px;
+}
+
+.notice {
+  color: #c9a6ff;
+  line-height: 1.6;
+}
+
+footer {
+  padding: 30px 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    padding: 0 5%;
+  }
+
+  .nav-label {
+    display: none;
+  }
+
+  .main {
+    width: 94%;
+  }
+
+  .hero {
+    padding: 55px 0 35px;
+  }
+
+  .workspace {
+    padding: 19px;
+  }
+
+  .option-grid {
+    gap: 9px;
+  }
+
+  footer {
+    flex-direction: column;
+    line-height: 1.8;
+  }
+}
+
+.result-preview {
+  margin-top: 18px;
+  width: 100%;
+  min-height: 200px;
+  max-height: 550px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #101014;
+  padding: 12px;
+}
+
+.result-preview img {
+  max-width: 100%;
+  max-height: 520px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.download-button {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 12px 20px;
+  border-radius: 9px;
+  background: #8956d5;
+  color: white;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.download-button:hover {
+  background: #a477eb;
+}
