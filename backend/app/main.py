@@ -1,11 +1,7 @@
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-expose_headers=[
-    "X-Canvas-Width",
-    "X-Canvas-Height",
-    "X-Target-Orientation"
-],
+
 from app.api.images import router as images_router
 
 app = FastAPI(
@@ -16,10 +12,18 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=[
+        "http://localhost:5173",
+        "https://reframe-ai-2cp.pages.dev"
+    ],
     allow_credentials=True,
     allow_methods=["*"],
-    allow_headers=["*"]
+    allow_headers=["*"],
+    expose_headers=[
+        "X-Canvas-Width",
+        "X-Canvas-Height",
+        "X-Target-Orientation"
+    ]
 )
 
 app.include_router(images_router)
